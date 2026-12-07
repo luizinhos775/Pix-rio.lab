@@ -1,68 +1,164 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pixário</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header>
-  <div id="logo"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ff9f5a" d="M2 0h4v1H2zM1 1h6v1H1zM0 2h8v4H0zM1 6h6v1H1zM2 7h4v1H2z"/><path fill="#ffd28a" d="M2 1h2v1H2zM1 2h2v1H1z"/></svg>PIXÁRIO</div>
-  <select id="size" title="Tamanho do canvas"><option value="16">16x16</option><option value="32" selected>32x32</option><option value="64">64x64</option><option value="128">128x128</option><option value="256">256x256</option></select>
-  <button id="bGrid" class="on">GRADE</button>
-  <button id="bMir">MIRROR X</button>
-  <button id="bOn" class="on">ONION</button>
-  <label id="onl">FUNDO <b id="oav">50</b>%<input type="range" id="oa" min="5" max="95" value="50" title="Opacidade do frame anterior (onion skin)"></label>
-  <button id="bUd">DESFAZER</button>
-  <button id="bRd">REFAZER</button>
-  <button id="bImp">IMPORTAR</button>
-  <button id="bEx">PROJETO</button>
-  <span id="sav"></span><span id="st"></span>
-</header>
-<aside id="tools"></aside>
-<div id="fx" aria-hidden="true"></div>
-<main id="wrap"><div id="stage"><canvas id="cv"></canvas><canvas id="ov"></canvas></div></main>
-<aside id="pal"><div id="cur" title="Cor atual"></div><button id="add" style="width:100%;margin-top:8px">+ COR</button><div id="sw"></div></aside>
-<footer>
-  <div id="tlw">
-    <div class="row"><button id="fNew">+ FRAME</button><button id="fDup">DUPLICAR</button><button id="fDel">EXCLUIR</button><button id="aNew" title="Marcar uma sequência de frames como uma animação (ex.: parado, andar, atacar)">+ ANIMAÇÃO</button><div id="tagbar"></div></div>
-    <div id="tl"></div>
-  </div>
-  <div id="ctl">
-    <canvas id="pv" width="80" height="80"></canvas>
-    <div><button id="bPlay" class="on">PAUSAR</button><label>FPS <b id="fv">8</b><input type="range" id="fps" min="1" max="24" value="8"></label></div>
-  </div>
-</footer>
-<div id="modal" hidden>
-  <div class="box">
-    <canvas id="sv" width="200" height="200"></canvas>
-    <canvas id="hue" width="200" height="18"></canvas>
-    <div id="sl"></div>
-    <label>HEX <input id="hex" type="text" maxlength="9" spellcheck="false"></label>
-    <div id="mp"></div>
-    <div class="btns"><button id="mEdit">EDITAR COR</button><button id="mSave">SALVAR COR</button><button id="mDel">EXCLUIR</button><button id="mSel">SELECIONAR</button></div>
-  </div>
-</div>
-<div id="tm" hidden><div class="box"><b>ANIMAÇÃO</b>
-  <label>NOME <input id="tn" type="text" maxlength="24"></label>
-  <label>DO FRAME <input id="tf" type="number" min="1"></label>
-  <label>ATÉ O FRAME <input id="tt" type="number" min="1"></label>
-  <small>Cada animação vira uma linha na folha de sprites e pode virar um GIF próprio.</small>
-  <div class="btns"><button id="tOk">SALVAR</button><button id="tDel">EXCLUIR</button></div></div></div>
-<div id="ex" hidden><div class="box"><b>EXPORTAR</b>
-  <small>FORMATO</small><div id="exf"></div>
-  <small id="exh"></small>
-  <small>FUNDO</small><div class="opt"><button id="bgN" class="on">SEM FUNDO</button><button id="bgY">COM FUNDO</button></div>
-  <label id="bgl" hidden>COR <input type="color" id="bgc" value="#ffffff"></label>
-  <small>IMAGEM</small><div class="opt"><button id="smN" class="on">NÍTIDA</button><button id="smY">SUAVE</button></div>
-  <small>SUAVE vale para PNG e folha. O GIF sempre mantém os pixels nítidos.</small>
-  <small>QUALIDADE (TAMANHO)</small>
-  <select id="xs"><option value="auto">NORMAL (≈1024px)</option><option value="hi">ALTA (≈2048px)</option><option value="max">MÁXIMA (≈4096px)</option><option value="1">1x (tamanho da grade)</option><option value="2">2x</option><option value="4">4x</option><option value="8">8x</option><option value="16">16x</option><option value="32">32x</option></select>
-  <div class="btns"><button id="exGo">EXPORTAR</button><button id="exX">FECHAR</button></div></div></div>
-<input type="file" id="imp" accept="image/*" hidden>
-<script src="app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Pixário</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- Barra superior e navegação por toque -->
+    <header>
+      <div id="logo">
+        <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="#ff9f5a" d="M2 0h4v1H2zM1 1h6v1H1zM0 2h8v4H0zM1 6h6v1H1zM2 7h4v1H2z"/>
+          <path fill="#ffd28a" d="M2 1h2v1H2zM1 2h2v1H1z"/>
+        </svg>PIXÁRIO</div>
+      <select id="size" title="Tamanho do canvas">
+        <option value="16">16x16</option>
+        <option value="32" selected>32x32</option>
+        <option value="64">64x64</option>
+        <option value="128">128x128</option>
+        <option value="256">256x256</option>
+      </select>
+      <button id="bGrid" class="on">GRADE</button>
+      <button id="bMir">MIRROR X</button>
+      <button id="bOn" class="on">ONION</button>
+      <label id="onl">FUNDO <b id="oav">50</b>%<input type="range" id="oa" min="5" max="95" value="50" title="Opacidade do frame anterior (onion skin)"></label>
+      <button id="bUd">DESFAZER</button>
+      <button id="bRd">REFAZER</button>
+      <button id="bImp">IMPORTAR</button>
+      <button id="bEx">PROJETO</button>
+      <button id="lockView" type="button" aria-pressed="false">Fixar tela</button>
+      <div class="touch-controls" role="group" aria-label="Navegação da tela">
+        <button id="touchPan" type="button" aria-pressed="false">Mover tela</button>
+        <button id="zoomOut" type="button" aria-label="Diminuir zoom">−</button>
+        <button id="zoomIn" type="button" aria-label="Aumentar zoom">+</button>
+        <button id="fitView" type="button">Enquadrar</button>
+      </div>
+      <span id="sav"></span>
+      <span id="st"></span>
+    </header>
+    <aside id="tools">
+    </aside>
+    <div id="fx" aria-hidden="true">
+    </div>
+    <!-- Área de desenho e sobreposição da grade -->
+    <main id="wrap">
+      <div id="stage">
+        <canvas id="cv">
+        </canvas>
+        <canvas id="ov">
+        </canvas>
+      </div>
+    </main>
+    <aside id="pal">
+      <div id="cur" title="Cor atual">
+      </div>
+      <button id="add" style="width:100%;margin-top:8px">+ COR</button>
+      <button id="editColor" class="touch-only" type="button">Editar cor</button>
+      <div id="sw">
+      </div>
+    </aside>
+    <!-- Linha do tempo e prévia da animação -->
+    <footer>
+      <div id="tlw">
+        <div class="row">
+          <button id="fNew">+ FRAME</button>
+          <button id="fDup">DUPLICAR</button>
+          <button id="fDel">EXCLUIR</button>
+          <button id="aNew" title="Marcar uma sequência de frames como uma animação (ex.: parado, andar, atacar)">+ ANIMAÇÃO</button>
+          <div id="tagbar">
+          </div>
+        </div>
+        <div id="tl">
+        </div>
+      </div>
+      <div id="ctl">
+        <canvas id="pv" width="80" height="80">
+        </canvas>
+        <div>
+          <button id="bPlay" class="on">PAUSAR</button>
+          <label>FPS <b id="fv">8</b>
+          <input type="range" id="fps" min="1" max="24" value="8"></label>
+        </div>
+      </div>
+    </footer>
+    <!-- Seletor de cor -->
+    <div id="modal" hidden>
+      <div class="box">
+        <canvas id="sv" width="200" height="200">
+        </canvas>
+        <canvas id="hue" width="200" height="18">
+        </canvas>
+        <div id="sl">
+        </div>
+        <label>HEX <input id="hex" type="text" maxlength="9" spellcheck="false"></label>
+        <div id="mp">
+        </div>
+        <div class="btns">
+          <button id="mEdit">EDITAR COR</button>
+          <button id="mSave">SALVAR COR</button>
+          <button id="mDel">EXCLUIR</button>
+          <button id="mSel">SELECIONAR</button>
+        </div>
+      </div>
+    </div>
+    <!-- Configuração de uma animação -->
+    <div id="tm" hidden>
+      <div class="box">
+        <b>ANIMAÇÃO</b>
+        <label>NOME <input id="tn" type="text" maxlength="24"></label>
+        <label>DO FRAME <input id="tf" type="number" min="1"></label>
+        <label>ATÉ O FRAME <input id="tt" type="number" min="1"></label>
+        <small>Cada animação vira uma linha na folha de sprites e pode virar um GIF próprio.</small>
+        <div class="btns">
+          <button id="tOk">SALVAR</button>
+          <button id="tDel">EXCLUIR</button>
+        </div>
+      </div>
+    </div>
+    <!-- Exportação de imagens e GIF -->
+    <div id="ex" hidden>
+      <div class="box">
+        <b>EXPORTAR</b>
+        <small>FORMATO</small>
+        <div id="exf">
+        </div>
+        <small id="exh"></small>
+        <small>FUNDO</small>
+        <div class="opt">
+          <button id="bgN" class="on">SEM FUNDO</button>
+          <button id="bgY">COM FUNDO</button>
+        </div>
+        <label id="bgl" hidden>COR <input type="color" id="bgc" value="#ffffff"></label>
+        <small>IMAGEM</small>
+        <div class="opt">
+          <button id="smN" class="on">NÍTIDA</button>
+          <button id="smY">SUAVE</button>
+        </div>
+        <small>SUAVE vale para PNG e folha. O GIF sempre mantém os pixels nítidos.</small>
+        <small>QUALIDADE (TAMANHO)</small>
+        <select id="xs">
+          <option value="auto">NORMAL (≈1024px)</option>
+          <option value="hi">ALTA (≈2048px)</option>
+          <option value="max">MÁXIMA (≈4096px)</option>
+          <option value="1">1x (tamanho da grade)</option>
+          <option value="2">2x</option>
+          <option value="4">4x</option>
+          <option value="8">8x</option>
+          <option value="16">16x</option>
+          <option value="32">32x</option>
+        </select>
+        <div class="btns">
+          <button id="exGo">EXPORTAR</button>
+          <button id="exX">FECHAR</button>
+        </div>
+      </div>
+    </div>
+    <input type="file" id="imp" accept="image/*" hidden>
+    <script src="app.js"></script>
+  </body>
 </html>
