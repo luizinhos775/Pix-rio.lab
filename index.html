@@ -19,10 +19,8 @@
   <button id="bUd">DESFAZER</button>
   <button id="bRd">REFAZER</button>
   <button id="bImp">IMPORTAR</button>
-  <label id="xl">ESCALA <select id="xs" title="Tamanho da exportação (ampliação sem borrar)"><option value="auto">AUTO</option><option value="1">1x</option><option value="2">2x</option><option value="4">4x</option><option value="8">8x</option><option value="16">16x</option><option value="32">32x</option></select></label>
-  <button id="bPng">PNG</button>
-  <button id="bSheet">SPRITE SHEET</button>
-  <span id="st"></span>
+  <button id="bEx">PROJETO</button>
+  <span id="sav"></span><span id="st"></span>
 </header>
 <aside id="tools"></aside>
 <div id="fx" aria-hidden="true"></div>
@@ -54,6 +52,16 @@
   <label>ATÉ O FRAME <input id="tt" type="number" min="1"></label>
   <small>Cada animação vira uma linha na folha de sprites e pode virar um GIF próprio.</small>
   <div class="btns"><button id="tOk">SALVAR</button><button id="tDel">EXCLUIR</button></div></div></div>
+<div id="ex" hidden><div class="box"><b>EXPORTAR</b>
+  <small>FORMATO</small><div id="exf"></div>
+  <small id="exh"></small>
+  <small>FUNDO</small><div class="opt"><button id="bgN" class="on">SEM FUNDO</button><button id="bgY">COM FUNDO</button></div>
+  <label id="bgl" hidden>COR <input type="color" id="bgc" value="#ffffff"></label>
+  <small>IMAGEM</small><div class="opt"><button id="smN" class="on">NÍTIDA</button><button id="smY">SUAVE</button></div>
+  <small>SUAVE vale para PNG e folha. O GIF sempre mantém os pixels nítidos.</small>
+  <small>QUALIDADE (TAMANHO)</small>
+  <select id="xs"><option value="auto">NORMAL (≈1024px)</option><option value="hi">ALTA (≈2048px)</option><option value="max">MÁXIMA (≈4096px)</option><option value="1">1x (tamanho da grade)</option><option value="2">2x</option><option value="4">4x</option><option value="8">8x</option><option value="16">16x</option><option value="32">32x</option></select>
+  <div class="btns"><button id="exGo">EXPORTAR</button><button id="exX">FECHAR</button></div></div></div>
 <input type="file" id="imp" accept="image/*" hidden>
 <script src="app.js"></script>
 </body>
